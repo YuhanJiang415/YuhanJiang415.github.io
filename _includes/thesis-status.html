@@ -1,0 +1,27 @@
+{%- comment -%}
+  Status badge for a supervised thesis, plus — while one is still running — a bar
+  showing how much of its allotted time has gone by.
+
+  Call as: {% include thesis-status.html item=post %}   (list pages)
+           {% include thesis-status.html item=page %}   (the entry's own page)
+
+  The bar is filled in by the browser rather than at build time. Jekyll would
+  freeze the figure at whatever the last push happened to be, and a thesis runs
+  for months; a bar that quietly stops moving is worse than no bar.
+
+  It tracks elapsed time against the deadline, not how much of the thesis is
+  written. Nothing on screen says so any more, so the tooltip carries it.
+{%- endcomment -%}
+
+{% assign item = include.item %}
+
+{% if item.status == 'completed' %}
+  <p class="thesis-status">
+    <span class="thesis-status__badge thesis-status__badge--done">Completed</span>
+  </p>
+{% elsif item.status == 'ongoing' %}
+  <p class="thesis-status" data-start="{{ item.start | date: '%Y-%m-%d' }}" data-due="{{ item.due | date: '%Y-%m-%d' }}">
+    <span class="thesis-status__badge thesis-status__badge--ongoing">Currently supervising</span>
+    <span class="thesis-status__bar" aria-hidden="true"><span class="thesis-status__fill"></span></span>
+  </p>
+{% endif %}

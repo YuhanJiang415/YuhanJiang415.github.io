@@ -1,0 +1,16 @@
+{% include base_path %}
+
+{% comment %}
+  The theme's "Follow: GitHub / Feed" row is removed on purpose — those links
+  already live in the author sidebar, so the footer only repeated them.
+{% endcomment %}
+
+{% comment %}
+  Trimmed to a single line. The theme's default footer also credits Jekyll,
+  AcademicPages and Minimal Mistakes and prints a "site last updated" date;
+  Minimal Mistakes is MIT-licensed and the LICENSE file ships in the repo, so
+  that credit is courtesy rather than an obligation.
+{% endcomment %}
+<div class="page__footer-copyright">
+  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}
+</div>

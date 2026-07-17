@@ -1,0 +1,115 @@
+{% include base_path %}
+
+{% if post.header.teaser %}
+  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
+{% else %}
+  {% assign teaser = site.teaser %}
+{% endif %}
+
+{% if post.id %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+{% else %}
+  {% assign title = post.title %}
+{% endif %}
+
+<div class="{{ include.type | default: "list" }}__item">
+  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if include.type == "grid" and teaser %}
+      <div class="archive__item-teaser">
+        <img src=
+          {% if teaser contains "://" %}
+            "{{ teaser }}"
+          {% else %}
+            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
+          {% endif %}
+          alt="">
+      </div>
+    {% endif %}
+
+    {%- comment -%}
+      A `thumbnail` turns the card into two columns — text on the left, a preview
+      image on the right — matching the reference layout. Without one the text
+      column simply fills the card, so entries with no figure (most journal
+      papers, patents) stay clean rather than showing an empty slot. The
+      `has-thumb` class drives the flex layout in _custom.scss.
+    {%- endcomment -%}
+    <div class="archive__item-inner{% if post.thumbnail %} has-thumb{% endif %}">
+    <div class="archive__item-body">
+
+    <h2 class="archive__item-title" itemprop="headline">
+      {% if post.link %}
+        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+      {% else %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      {% endif %}
+    </h2>
+
+    {% if post.read_time %}
+      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+    {% endif %}
+
+        {% if post.collection == 'teaching' %}
+          {%- comment -%}
+            `semester` carries the full term ("Summer semester 2026") when a bare
+            year is not specific enough.
+          {%- endcomment -%}
+          <p>{{ post.type }}, <i>{{ post.venue }}</i>, {% if post.semester %}{{ post.semester }}{% else %}{{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}</p>
+        {% elsif post.collection == 'publications' %}
+          {%- comment -%}
+            Authors on one line, venue and year on the next — the shape a reader
+            scans. The full citation would repeat the title word for word two
+            lines under itself, so it lives on the entry's own page instead,
+            where someone who wants to copy it will go looking.
+          {%- endcomment -%}
+          {% if post.authors %}
+            <p class="archive__item-authors">{{ post.authors }}</p>
+          {% endif %}
+          <p class="archive__item-venue"><i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}{% if post.impact %} &middot; IF {{ post.impact }}{% endif %}</p>
+        {% elsif post.date %}
+         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+        {% endif %}
+
+    {%- comment -%}
+      Teaching entries already say everything in the line above, so the auto
+      excerpt there would only repeat it back — and where the body is just a
+      photo gallery, the excerpt would drag the images into this list. Such an
+      entry says anything extra (a student's name, a thesis's status) through an
+      explicit `detail` instead.
+    {%- endcomment -%}
+    {% if post.collection == 'teaching' %}
+      {% if post.status %}{% include thesis-status.html item=post %}{% endif %}
+      {% if post.detail %}
+    <p class="archive__item-excerpt" itemprop="description">{{ post.detail | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      {% endif %}
+    {% elsif post.collection != 'publications' and post.excerpt %}
+      {% if site.read_more != 'enabled' %}
+    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
+      {% else %}
+    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p>
+      {% endif %}
+    {% endif %}
+
+    {%- comment -%}
+      Build the download row once rather than enumerating every combination of
+      paper / slides / bibtex.
+    {%- endcomment -%}
+    {% capture download_links %}
+      {%- if post.paperurl -%}<a href="{{ post.paperurl }}">Download Paper</a>{%- endif -%}
+      {%- if post.slidesurl -%}{%- if post.paperurl %} | {% endif -%}<a href="{{ post.slidesurl }}">Download Slides</a>{%- endif -%}
+      {%- if post.bibtexurl -%}{%- if post.paperurl or post.slidesurl %} | {% endif -%}<a href="{{ post.bibtexurl }}">Download Bibtex</a>{%- endif -%}
+    {% endcapture %}
+    {% assign download_links = download_links | strip %}
+    {% if download_links != "" %}
+      <p class="archive__item-links">{{ download_links }}</p>
+    {% endif %}
+
+    </div><!-- .archive__item-body -->
+    {% if post.thumbnail %}
+      <a class="archive__item-thumb{% if post.thumbnail_kind %} thumb--{{ post.thumbnail_kind }}{% endif %}" href="{{ base_path }}{{ post.url }}" aria-hidden="true" tabindex="-1">
+        <img src="{{ post.thumbnail | prepend: '/images/' | prepend: base_path }}" alt="" loading="lazy">
+      </a>
+    {% endif %}
+    </div><!-- .archive__item-inner -->
+
+  </article>
+</div>

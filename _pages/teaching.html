@@ -1,0 +1,34 @@
+---
+layout: archive
+title: "Teaching"
+permalink: /teaching/
+author_profile: true
+---
+
+{% include base_path %}
+
+{% comment %}
+  Courses and thesis supervision are different kinds of work, so they get their
+  own sections rather than being interleaved by date. An entry joins the
+  supervision section by setting `supervision: true` in its front matter.
+{% endcomment %}
+
+<h2>Courses and seminars</h2><hr />
+
+<div class="entry-cards">
+{% for post in site.teaching reversed %}
+  {% unless post.supervision %}
+    {% include archive-single.html %}
+  {% endunless %}
+{% endfor %}
+</div>
+
+<h2>Thesis supervision</h2><hr />
+
+<div class="entry-cards">
+{% for post in site.teaching reversed %}
+  {% if post.supervision %}
+    {% include archive-single.html %}
+  {% endif %}
+{% endfor %}
+</div>

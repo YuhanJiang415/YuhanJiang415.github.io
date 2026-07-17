@@ -1,0 +1,19 @@
+{% include base_path %}
+
+{%- comment -%}
+  CV-page row. Matches the PDF CV: the whole entry reads as one reference line
+  (authors, title, venue, year — carried by `citation`), with a quiet link to
+  the site's detail page at the end instead of a big blue title heading.
+
+  Used for both publications and teaching. Teaching entries have no `citation`,
+  so they fall back to title + venue + term.
+{%- endcomment -%}
+
+<li class="cv-entry">
+  {% if post.citation %}
+    <span class="cv-entry__ref">{{ post.citation }}</span>
+  {% else %}
+    <span class="cv-entry__ref">{{ post.title }}{% if post.venue %}. <i>{{ post.venue }}</i>{% endif %}{% if post.semester %}, {{ post.semester }}{% elsif post.date %}, {{ post.date | date: "%Y" }}{% endif %}.</span>
+  {% endif %}
+  <a class="cv-entry__link" href="{{ base_path }}{{ post.url }}">details&nbsp;&rsaquo;</a>
+</li>

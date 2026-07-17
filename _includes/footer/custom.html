@@ -1,0 +1,81 @@
+<!-- start custom footer snippets -->
+
+<!-- The template loads MathJax, Plotly and Mermaid from CDNs here by default.
+     Removed: nothing on this site uses them, and they cost every visitor three
+     external requests. If a page ever needs LaTeX maths, put the two MathJax
+     script tags back. -->
+
+<script>
+/*
+ * Keep the "Follow" drop-down closed unless the reader opens it.
+ *
+ * Two upstream problems combine to pop it open on its own:
+ *
+ *   1. The theme's resize handler (assets/js/_main.js) re-shows the menu
+ *      whenever the stylesheet has it hidden and the window is >= 925px — a
+ *      hard-coded px number. The stylesheet, though, switches to the desktop
+ *      sidebar at an *em* breakpoint, which moves with the reader's default
+ *      font size. Above a 16px default the mobile layout reaches past 925px,
+ *      so merely dragging the window makes the menu appear over the page.
+ *
+ *   2. jQuery's fadeToggle leaves an inline `display` behind. Once the menu has
+ *      been opened, that inline value outranks the stylesheet, so narrowing the
+ *      window can no longer close it.
+ *
+ * Clearing the inline value on resize fixes both, and needs no breakpoint of
+ * its own: whatever the stylesheet says at the new width is right by
+ * definition. Registering on `load` runs this after the theme's own handler,
+ * so this one has the last word.
+ */
+window.addEventListener('load', function () {
+  window.addEventListener('resize', function () {
+    var urls = document.querySelector('.author__urls');
+    if (!urls) return;
+    urls.style.display = '';
+    var button = document.querySelector('.author__urls-wrapper button');
+    if (button) button.classList.remove('open');
+  });
+});
+</script>
+
+<script>
+/*
+ * Fill in the elapsed-time bar on a thesis that is still running.
+ *
+ * Done here rather than in Liquid because Jekyll would bake the figure in at
+ * build time: the site only rebuilds when something is pushed, a thesis runs
+ * for months, and a bar that has quietly stopped moving is worse than no bar.
+ *
+ * This measures time against the submission deadline. It says nothing about how
+ * much of the thesis is written, and the label says so.
+ */
+(function () {
+  function render() {
+    var nodes = document.querySelectorAll('.thesis-status[data-start][data-due]');
+    Array.prototype.forEach.call(nodes, function (el) {
+      var start = new Date(el.getAttribute('data-start') + 'T00:00:00');
+      var due = new Date(el.getAttribute('data-due') + 'T00:00:00');
+      var now = new Date();
+      if (isNaN(start.getTime()) || isNaN(due.getTime()) || due <= start) return;
+
+      var fraction = Math.min(1, Math.max(0, (now - start) / (due - start)));
+      var fill = el.querySelector('.thesis-status__fill');
+      if (fill) fill.style.width = (fraction * 100).toFixed(1) + '%';
+
+      var bar = el.querySelector('.thesis-status__bar');
+      if (bar) {
+        bar.setAttribute('title',
+          'Time elapsed against the submission deadline — not a measure of the work done.');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+<!-- end custom footer snippets -->

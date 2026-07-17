@@ -1,0 +1,391 @@
+/*
+ * Site-specific overrides.
+ *
+ * Kept in its own file (rather than edited into _sass/layout/*) so that pulling
+ * updates from the upstream academicpages template does not conflict with them.
+ */
+
+/* The theme sets `white-space: nowrap` on the sidebar profile links, which clips
+   long values such as a full university name instead of wrapping them. */
+.author__urls {
+  white-space: normal;
+
+  li {
+    white-space: normal;
+  }
+}
+
+/* Publication citations. The theme prefixes every one with a literal
+   "Recommended citation:" label; setting them as a quote block says the same
+   thing through form instead, and keeps the citation clearly apart from the
+   summary above it. */
+.archive__item-citation {
+  margin: 0.6em 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 3px solid var(--global-border-color);
+  /* Not `--global-text-color-light`: at #bdc1c4 that is about 1.9:1 against the
+     page, nowhere near the 4.5:1 WCAG AA wants of text this size. The rule and
+     the smaller size carry the hierarchy instead. */
+  color: var(--global-text-color);
+  font-style: normal;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.archive__item-links {
+  font-size: 0.8em;
+}
+
+/* Lead figure on a publication detail page. */
+.pub-figure {
+  margin: 0 0 1.4em;
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--global-border-color);
+    border-radius: 6px;
+  }
+}
+
+.pub-abstract-heading {
+  margin: 0 0 0.4em;
+  font-size: 1.1em;
+}
+
+.pub-note {
+  margin: 0 0 1.1em;
+  font-size: 0.9em;
+  color: color-mix(in srgb, var(--global-text-color) 82%, var(--global-bg-color));
+}
+
+/* A book cover shouldn't stretch to full text width; show it small and left. */
+.pub-figure--cover img {
+  width: auto;
+  max-width: 200px;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* CV page: reference-style entries, like the PDF CV.
+ *
+ * The theme rendered each CV publication/talk as a full blue title link with a
+ * citation underneath — a page of loud blue headings. Here each entry is one
+ * plain reference line (authors, title, venue, year, all in body colour), with
+ * a small "details ›" link at the end pointing to the site's detail page. */
+.cv-entry {
+  margin: 0 0 0.7em;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+}
+
+.cv-entry__ref {
+  color: var(--global-text-color);
+
+  a {                     /* DOI links inside a citation stay understated here */
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--global-border-color);
+  }
+}
+
+.cv-entry__link {
+  margin-left: 0.4em;
+  font-size: 0.82em;
+  white-space: nowrap;
+  /* Understated by default so a column of them doesn't read as blue speckle;
+     the link colour returns on hover. */
+  color: color-mix(in srgb, var(--global-text-color) 55%, var(--global-bg-color));
+  text-decoration: none;
+
+  &:hover {
+    color: var(--global-link-color);
+    text-decoration: underline;
+  }
+}
+
+/* The CV lists sat in default <ul>s with bullets and indent; the reference
+   lines read better flush-left without markers. */
+#main .cv-entry { margin-left: 0; }
+.page__content ul:has(.cv-entry) {
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Footer: just the copyright line, no grey band. The theme fills the footer
+   with `--global-footer-bg-color` and draws a top border; both read as a heavy
+   slab under a single line of text. Drop them so the line floats on the page,
+   and give it body-adjacent colour instead of the near-invisible light grey. */
+.page__footer {
+  background: transparent;
+  border-top: 0;
+  color: color-mix(in srgb, var(--global-text-color) 70%, var(--global-bg-color));
+}
+
+.page__footer-copyright {
+  color: inherit;
+}
+
+/* Keep the copyright clear of the sidebar.
+ *
+ * The footer is `position: absolute; bottom: 0` and spans the full width, while
+ * the sidebar is `position: fixed` and floats down the left. On a short page
+ * the footer rises to where the sidebar still is, and its left end — the
+ * copyright — ends up underneath the sidebar links (visible once the grey band
+ * was removed).
+ *
+ * The theme's own footer indent rides an em breakpoint, so a larger browser
+ * font pushes it out of reach and the indent never applies. Gate this on the
+ * same px breakpoint that makes the sidebar fixed (1024px) so the two always
+ * agree, and indent past the sidebar column. Below 1024px the sidebar stacks
+ * and the footer should stay full-width. */
+/* Copyright sits bottom-right. Right-aligning also clears the fixed sidebar on
+   the left for free, so no width-tracking indent is needed. */
+.page__footer .page__footer-copyright {
+  text-align: right;
+}
+.page__footer footer {
+  padding-right: 1em;
+}
+
+/* Publication / talk / teaching entries as cards.
+ *
+ * The theme renders each entry's title as a full-size heading in link blue with
+ * an underline, so a list page arrives as a stack of loud blue bars and the
+ * titles — the thing anyone is actually scanning for — have to compete with
+ * their own styling. Here the card border does the separating, and the title is
+ * set in body colour; the underline appears on hover, which is enough to say it
+ * is clickable.
+ *
+ * Scoped to `.entry-cards` because the CV page reuses the same
+ * `list__item`/`archive__item` markup for its compact lists, which should stay
+ * compact. */
+.entry-cards {
+  .archive__item {
+    margin-bottom: 0.9em;
+    padding: 1.15em 1.35em 1.05em;
+    border: 1px solid var(--global-dark-border-color);
+    border-radius: 8px;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .archive__item:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    margin-bottom: 0.4em;
+    font-size: 1em;
+    line-height: 1.4;
+
+    a {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+  }
+
+  /* The theme already underlines the title on card hover; keep that as the
+     only hint, rather than dressing every title as a link up front. */
+  .archive__item:hover .archive__item-title a {
+    text-decoration: underline;
+  }
+
+  .archive__item-excerpt {
+    margin-bottom: 0.4em;
+  }
+
+  /* Two-column card: text left, preview image right. Only entries that set a
+     `thumbnail` get `has-thumb`; the rest leave `.archive__item-inner` as a
+     plain block, so text-only cards are unaffected. */
+  .archive__item-inner.has-thumb {
+    display: flex;
+    gap: 1.4em;
+    align-items: flex-start;
+  }
+
+  .has-thumb .archive__item-body {
+    flex: 1 1 auto;
+    min-width: 0;              /* let the text column shrink instead of overflowing */
+  }
+
+  .archive__item-thumb {
+    flex: 0 0 26%;
+    max-width: 190px;
+    /* Pin the image to the top so a short entry keeps its natural height rather
+       than the card stretching to match a taller image. */
+    align-self: flex-start;
+    display: block;
+
+    img {
+      width: 100%;
+      /* Source images vary (a tall badge, a wide group photo, a diagram). A
+         fixed 4:3 box with cover crop keeps every card's preview the same shape
+         so the column doesn't jitter; the full, uncropped image is on the
+         detail page. */
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: cover;
+      border: 1px solid var(--global-border-color);
+      border-radius: 6px;
+    }
+  }
+
+  /* A book cover is portrait; the 4:3 cover-crop above would slice off its
+     title. Show it whole, narrower, with a subtle shelf shadow. */
+  .archive__item-thumb.thumb--cover {
+    flex-basis: 20%;
+    max-width: 120px;
+
+    img {
+      aspect-ratio: auto;
+      object-fit: contain;
+      border-color: transparent;
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  /* Below the theme's tablet width the card is narrow enough that a side image
+     would squeeze the text; stack it under instead. */
+  @media screen and (max-width: 37.5em) {
+    .archive__item-inner.has-thumb { flex-direction: column; }
+    .archive__item-thumb { flex-basis: auto; max-width: 100%; align-self: stretch; }
+  }
+
+  .archive__item-authors,
+  .archive__item-venue {
+    margin: 0 0 0.15em;
+    font-size: 0.8em;
+    line-height: 1.5;
+  }
+
+  .archive__item-venue {
+    margin-bottom: 0.5em;
+    font-style: italic;
+
+    /* A step down from body text, but still readable.
+     *
+     * Neither theme variable works here. `--global-text-color-light` is #bdc1c4,
+     * about 1.8:1 against the page — far under the 4.5:1 WCAG AA asks for text
+     * this size. `--global-fig-caption-color` would be right, but the light
+     * theme leaves it as the literal string `mix(#fff, #494e52, 25%)`: a Sass
+     * call that never got evaluated, so the browser discards the declaration and
+     * the colour silently falls back to body text.
+     *
+     * Mixing at run time off the theme's own two colours keeps this correct in
+     * light and dark without hard-coding either. */
+    /* 82%, not less: at 75% the light theme lands on 4.32:1 — close enough to
+       look fine and still short of the bar. */
+    color: color-mix(in srgb, var(--global-text-color) 82%, var(--global-bg-color));
+  }
+}
+
+/* Supervised-thesis status: a badge, and for one still running, a bar showing
+   how much of its allotted time has gone by. The bar reports elapsed time and
+   nothing else — it is deliberately labelled that way, because a bar next to a
+   thesis invites the reading "60% written", which it cannot know. */
+.thesis-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55em;
+  margin: 0.5em 0 0.4em;
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+
+/* The page is greyscale but for one teal accent on links, so these carry their
+   meaning through fill and weight rather than by introducing green and amber
+   that belong to no other part of the site. Every colour below is one the theme
+   already defines, which also means both states follow the light/dark toggle on
+   their own. */
+.thesis-status__badge {
+  display: inline-block;
+  padding: 0.15em 0.75em;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 999px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Finished: solid, the way a thing that is settled should read. */
+.thesis-status__badge--done {
+  color: var(--global-bg-color);
+  background: var(--global-text-color);
+  border-color: var(--global-text-color);
+}
+
+/* Running: outlined — the bar beside it is what draws the eye. */
+.thesis-status__badge--ongoing {
+  color: var(--global-text-color);
+  background: transparent;
+}
+
+.thesis-status__bar {
+  flex: 0 1 130px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--global-border-color);
+  border: 1px solid var(--global-dark-border-color);
+  overflow: hidden;
+}
+
+.thesis-status__fill {
+  display: block;
+  width: 0;              /* the browser sets this; see _includes/footer/custom.html */
+  height: 100%;
+  border-radius: 999px;
+  background: var(--global-text-color);
+  transition: width 0.6s ease;
+}
+
+/* ==========================================================================
+   Sidebar / body-text collisions caused by mixed px and em breakpoints
+   ==========================================================================
+
+   The theme pins the sidebar (`position: fixed`) at a *px* breakpoint (1024px),
+   but everything that makes that pinning safe is behind *em* breakpoints, which
+   scale with the reader's default font size:
+
+     - the two-column float layout starts at $large   (57.8125em)
+     - #main grows from 925px to 1280px at $x-large   (80em)
+
+   At the default 16px font the px breakpoint happens to land in a harmless
+   spot. At a larger font size (Chrome's "Large" is 20px) the em breakpoints
+   move right while 1024px stays put, opening two broken zones:
+
+     Zone 1 — 1024px .. $large: the sidebar is pinned while the page is still a
+       single stacked column, so it floats on top of the text.
+
+     Zone 2 — $large .. $x-large: the sidebar is pinned and floated, but #main
+       is still capped at 925px. A fixed element resolves percentage widths
+       against the viewport, not its container, so the sidebar outgrows the
+       ~188px gutter #main reserves for it and overlaps the text.
+
+   Both zones are empty at a 16px default font, so these rules cost nothing for
+   readers on the default setting and only engage where the theme breaks. */
+
+/* Zone 1: don't pin the sidebar before the two-column layout exists. */
+@media screen and (min-width: 1024px) and (max-width: 57.8124em) {
+  .sidebar {
+    position: relative;
+    height: auto;
+    overflow-y: visible;
+    padding-top: 0;
+    max-width: none;
+  }
+}
+
+/* Zone 2: #main is a constant 925px here, so the gutter is a constant ~188px.
+   Capping under it is safe at every viewport width in the zone, and leaves
+   roughly the gap the theme itself leaves above 80em, where its own
+   `max-width: 250px` takes over. */
+@media (min-width: 57.8125em) and (max-width: 79.99em) {
+  .sidebar {
+    max-width: 165px;
+  }
+}

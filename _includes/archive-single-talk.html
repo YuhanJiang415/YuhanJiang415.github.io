@@ -1,0 +1,66 @@
+{% include base_path %}
+
+{% if post.header.teaser %}
+  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
+{% else %}
+  {% assign teaser = site.teaser %}
+{% endif %}
+
+{% if post.id %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+{% else %}
+  {% assign title = post.title %}
+{% endif %}
+
+<div class="{{ include.type | default: "list" }}__item">
+  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if include.type == "grid" and teaser %}
+      <div class="archive__item-teaser">
+        <img src=
+          {% if teaser contains "://" %}
+            "{{ teaser }}"
+          {% else %}
+            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
+          {% endif %}
+          alt="">
+      </div>
+    {% endif %}
+
+    {%- comment -%}
+      Same two-column card as publications: a `thumbnail` puts a preview image on
+      the right, and the detail page still carries the full gallery. Entries
+      without one (e.g. the 2023 talk, which has no photo) stay text-only.
+    {%- endcomment -%}
+    <div class="archive__item-inner{% if post.thumbnail %} has-thumb{% endif %}">
+    <div class="archive__item-body">
+
+    <h2 class="archive__item-title" itemprop="headline">
+      {% if post.link %}
+        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+      {% else %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      {% endif %}
+    </h2>
+    {% if post.read_time %}
+      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+    {% endif %}
+    {%- comment -%}
+      One line carrying the whole story: kind of appearance, venue, place, dates.
+      The theme used to print the date, then the venue, then the opening line of
+      the talk itself — which said all three over again. `dates` holds a full
+      range ("11-13 June 2026") where a single date would undersell it.
+    {%- endcomment -%}
+    {% if post.venue %}
+      <p class="archive__item-excerpt" itemprop="description">{{ post.type }}, {{ post.venue }}, {{ post.location }}, {% if post.dates %}{{ post.dates }}{% else %}{{ post.date | date: '%-d %B %Y' }}{% endif %}</p>
+    {% endif %}
+
+    </div><!-- .archive__item-body -->
+    {% if post.thumbnail %}
+      <a class="archive__item-thumb" href="{{ base_path }}{{ post.url }}" aria-hidden="true" tabindex="-1">
+        <img src="{{ post.thumbnail | prepend: '/images/' | prepend: base_path }}" alt="" loading="lazy">
+      </a>
+    {% endif %}
+    </div><!-- .archive__item-inner -->
+
+  </article>
+</div>

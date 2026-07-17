@@ -1,0 +1,12 @@
+{% include base_path %}
+
+{%- comment -%}
+  CV-page row for a talk. Same PDF-style single line as publications: kind of
+  appearance, title, venue, place, date, then a quiet detail-page link. No blue
+  title heading.
+{%- endcomment -%}
+
+<li class="cv-entry">
+  <span class="cv-entry__ref">{% if post.type %}{{ post.type }}: {% endif %}{{ post.title }}. <i>{{ post.venue }}</i>{% if post.location %}, {{ post.location }}{% endif %}{% if post.dates %}, {{ post.dates }}{% elsif post.date %}, {{ post.date | date: "%B %Y" }}{% endif %}.</span>
+  <a class="cv-entry__link" href="{{ base_path }}{{ post.url }}">details&nbsp;&rsaquo;</a>
+</li>
