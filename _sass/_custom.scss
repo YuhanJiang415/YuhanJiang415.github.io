@@ -5,6 +5,16 @@
  * updates from the upstream academicpages template does not conflict with them.
  */
 
+/* Current-page indicator in the top nav. The item for the section being viewed
+   (set with the `active` class in _includes/masthead.html) keeps a persistent
+   underline, so a reader can tell where they are — the theme otherwise shows an
+   underline only on hover, which vanishes as soon as the pointer leaves. */
+.masthead__menu-item.active > a {
+  font-weight: bold;
+  border-bottom: 2px solid var(--global-text-color);
+  padding-bottom: 2px;
+}
+
 /* The theme sets `white-space: nowrap` on the sidebar profile links, which clips
    long values such as a full university name instead of wrapping them. */
 .author__urls {
