@@ -3,7 +3,7 @@ title: "Design and Implementation of an AI-agent-based Self-diagnostic Ethical G
 collection: teaching
 type: "Master's thesis"
 supervision: true
-status: ongoing
+status: completed
 start: 2026-03-01
 due: 2026-09-01
 permalink: /teaching/2026-03-01-msc-thesis-hao-ethical-geoai

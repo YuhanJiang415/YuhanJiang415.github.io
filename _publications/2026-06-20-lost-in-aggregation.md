@@ -9,7 +9,7 @@ authors: '<b>Y. Jiang</b>, P. Luo, L. Meng'
 thumbnail: 'publications/lost-in-aggregation.jpg'
 venue: 'arXiv preprint arXiv:2606.22219'
 paperurl: 'https://arxiv.org/abs/2606.22219'
-note: 'Project page and code: [yuhanjiang415.github.io/lost-in-aggregation](https://yuhanjiang415.github.io/lost-in-aggregation/)'
+note: 'Journal version (*Good in parts, lost in whole: Where LLM route planning breaks down*) under review at *Cartography and Geographic Information Science*. Project page and code: [yuhanjiang415.github.io/lost-in-aggregation](https://yuhanjiang415.github.io/lost-in-aggregation/)'
 citation: '<b>Jiang, Y.</b>, Luo, P., &amp; Meng, L. (2026). &quot;Lost in Aggregation: A Multi-Scale Diagnostic Benchmark for LLM Spatial Navigation.&quot; <i>arXiv preprint</i> arXiv:2606.22219.'
 ---
 

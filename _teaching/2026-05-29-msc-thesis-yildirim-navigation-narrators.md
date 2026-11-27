@@ -3,7 +3,7 @@ title: "Large Language Models as Navigation Narrators: Evaluating Temporal Adapt
 collection: teaching
 type: "Master's thesis"
 supervision: true
-status: ongoing
+status: completed
 start: 2026-05-29
 due: 2026-11-30
 permalink: /teaching/2026-05-29-msc-thesis-yildirim-navigation-narrators

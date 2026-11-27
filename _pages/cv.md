@@ -13,14 +13,14 @@ redirect_from:
 
 Research interests
 ======
-* Geospatial Artificial Intelligence (GeoAI)
-* Spatiotemporal Data Visual Analytics
+* Spatial reasoning and spatial memory in large language models (LLMs) and LLM agents
+* Geospatial Artificial Intelligence (GeoAI) and visual analytics for urban mobility
 
 Education
 ======
 * **Ph.D. candidate**, Technical University of Munich, Sept. 2024 – present
   * Chair of Cartography and Visual Analytics, School of Engineering and Design
-  * Supervisor: Prof. Dr.-Ing. Liqiu Meng (TUM); Mentor: Dr.-Ing. Peng Luo (MIT)
+  * Supervisor: Prof. Dr.-Ing. Liqiu Meng (TUM); Mentor: Dr.-Ing. Peng Luo (University of Iowa & MIT Senseable City Lab)
 * **Ph.D. candidate**, EIT Urban Mobility Doctoral Training Network (DTN), Jul. 2025 – present
   * DTN@TUM: International Graduate School of Science and Engineering
   * Components: Innovation & Entrepreneurship modules, Intercultural Skills & Leadership, International Placement, DTN Annual Forum
@@ -36,10 +36,14 @@ Education
 
 Research experience
 ======
-* **Spatiotemporal Memory and Intelligence in LLMs**, 2025 – present
+* **Risk-Controlled LLM Decisions for Geographic Tasks**, 2026 – present
   * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
-  * *Lost in Aggregation*: a multi-scale diagnostic benchmark that localizes **where** LLMs get lost in spatial navigation, separating Fine (local passability), Meso (junction topology) and Macro (global goal direction) reasoning across 1,050 annotated mazes; also compares multimodal location inputs (image, coordinate, text, map) and proposes a hierarchical planning framework to improve performance.
-  * *LLM-MapRepair*: a framework for LLM agents to incrementally build and repair navigation graphs, keeping spatial memory coherent through version-controlled edits and impact-based corrections.
+  * Testing whether option probabilities from "System One" decision models support risk-controlled decisions (conformal risk control, Learn-then-Test) on disaster tweets, building-damage and satellite imagery, and whether the guarantees hold for unseen events and regions.
+
+* **Spatial Reasoning and Memory in LLMs**, 2025 – present
+  * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
+  * *Lost in Aggregation*: a multi-scale diagnostic benchmark that localizes **where** LLMs get lost in spatial navigation, separating Fine (local passability), Meso (junction topology) and Macro (global goal direction) reasoning across 1,050 annotated mazes; also compares multimodal location inputs (image, coordinate, text, map) and proposes a hierarchical planning framework to improve performance (arXiv:2606.22219; journal version under review at CaGIS).
+  * *LLM-MapRepair*: a framework for LLM agents to incrementally build and repair navigation graphs, keeping spatial memory coherent through version-controlled edits and impact-based corrections. Published at ACL 2026.
 
 * **Hiking Behavior Patterns**, 2024 – present
   * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
