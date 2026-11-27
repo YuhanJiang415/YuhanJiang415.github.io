@@ -53,7 +53,7 @@
             `semester` carries the full term ("Summer semester 2026") when a bare
             year is not specific enough.
           {%- endcomment -%}
-          <p>{{ post.type }}, <i>{{ post.venue }}</i>, {% if post.semester %}{{ post.semester }}{% else %}{{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}</p>
+          <p>{{ post.type }}, {% if post.semester %}{{ post.semester }}{% else %}{{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}</p>
         {% elsif post.collection == 'publications' %}
           {%- comment -%}
             Authors on one line, venue and year on the next — the shape a reader
