@@ -11,11 +11,9 @@ venue: "Technical University of Munich, Chair of Cartography and Visual Analytic
 semester: "May 2026 – November 2026"
 date: 2026-05-29
 location: "Munich, Germany"
-detail: "Burcu Yildirim, M.Sc. Geodesy and Geoinformation. Co-supervised with Chuan Chen; examiner Prof. Dr.-Ing. Liqiu Meng."
+detail: "Burcu Yildirim, M.Sc. Geodesy and Geoinformation."
 ---
 
 {% include thesis-status.html item=page %}
 
 Burcu Yildirim, M.Sc. Geodesy and Geoinformation.
-
-Co-supervised with Chuan Chen. Examiner: Prof. Dr.-Ing. Liqiu Meng.

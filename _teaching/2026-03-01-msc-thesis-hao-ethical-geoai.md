@@ -11,11 +11,9 @@ venue: "Technical University of Munich, Chair of Cartography and Visual Analytic
 semester: "March 2026 – September 2026"
 date: 2026-03-01
 location: "Munich, Germany"
-detail: "Yikun Hao, M.Sc. Robotics, Cognition, Intelligence. Co-supervised with Chuan Chen; examiner Prof. Dr.-Ing. Liqiu Meng."
+detail: "Yikun Hao, M.Sc. Robotics, Cognition, Intelligence."
 ---
 
 {% include thesis-status.html item=page %}
 
 Yikun Hao, M.Sc. Robotics, Cognition, Intelligence.
-
-Co-supervised with Chuan Chen. Examiner: Prof. Dr.-Ing. Liqiu Meng.

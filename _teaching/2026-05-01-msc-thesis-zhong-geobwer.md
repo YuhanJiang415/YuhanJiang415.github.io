@@ -4,10 +4,12 @@ collection: teaching
 type: "Master's thesis"
 supervision: true
 status: completed
-permalink: /teaching/2026-04-01-msc-thesis-zhong-geobwer
+start: 2026-05-01
+due: 2026-10-31
+permalink: /teaching/2026-05-01-msc-thesis-zhong-geobwer
 venue: "Technical University of Munich, Chair of Cartography and Visual Analytics"
-semester: "Submitted October 2026"
-date: 2026-04-01
+semester: "May 2026 – October 2026"
+date: 2026-05-01
 location: "Munich, Germany"
 detail: "Weilun Zhong, M.Sc. Earth Oriented Space Science and Technology."
 ---

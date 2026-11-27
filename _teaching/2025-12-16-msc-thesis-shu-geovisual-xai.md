@@ -11,11 +11,9 @@ venue: "Technical University of Munich, Chair of Cartography and Visual Analytic
 semester: "December 2025 – June 2026"
 date: 2025-12-16
 location: "Munich, Germany"
-detail: "Yuanhan Shu, M.Sc. Robotics, Cognition, Intelligence. Co-supervised with Chuan Chen; examiner Prof. Dr.-Ing. Liqiu Meng."
+detail: "Yuanhan Shu, M.Sc. Robotics, Cognition, Intelligence."
 ---
 
 {% include thesis-status.html item=page %}
 
 Yuanhan Shu, M.Sc. Robotics, Cognition, Intelligence.
-
-Co-supervised with Chuan Chen. Examiner: Prof. Dr.-Ing. Liqiu Meng.
