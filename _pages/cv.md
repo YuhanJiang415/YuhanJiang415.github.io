@@ -13,17 +13,19 @@ redirect_from:
 
 Research interests
 ======
-* Spatial reasoning and spatial memory in large language models (LLMs) and LLM agents
-* Geospatial Artificial Intelligence (GeoAI) and visual analytics for urban mobility
+* Geospatial Artificial Intelligence (GeoAI)
+* Spatial reasoning of large language models (LLMs)
+* Trustworthy GeoAI: reliability, fairness and explainability
 
 Education
 ======
 * **Ph.D. candidate**, Technical University of Munich, Sept. 2024 – present
   * Chair of Cartography and Visual Analytics, School of Engineering and Design
   * Supervisor: Prof. Dr.-Ing. Liqiu Meng (TUM); Mentor: Dr.-Ing. Peng Luo (University of Iowa & MIT Senseable City Lab)
-* **Ph.D. candidate**, EIT Urban Mobility Doctoral Training Network (DTN), Jul. 2025 – present
+* **Doctoral candidate**, EIT Urban Mobility Doctoral Training Network (DTN), Jul. 2025 – present
+  * Programme of the European Institute of Innovation and Technology (EIT)
   * DTN@TUM: International Graduate School of Science and Engineering
-  * Components: Innovation & Entrepreneurship modules, Intercultural Skills & Leadership, International Placement, DTN Annual Forum
+  * Components: Innovation & Entrepreneurship, Intercultural Leadership
 * **M.Eng.**, Wuhan University, Sept. 2021 – Jun. 2024
   * State Key Laboratory of Engineering in Surveying, Mapping and Remote Sensing (LIESMARS)
   * Major: Cartography and Geographic Information Engineering — average score 87.94/100
@@ -36,18 +38,21 @@ Education
 
 Research experience
 ======
-* **Risk-Controlled LLM Decisions for Geographic Tasks**, 2026 – present
-  * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
-  * Testing whether option probabilities from "System One" decision models support risk-controlled decisions (conformal risk control, Learn-then-Test) on disaster tweets, building-damage and satellite imagery, and whether the guarantees hold for unseen events and regions.
+* **Reliability and Fairness of GeoAI under Distribution Shift**, 2026 – present
+  * *Risk-controlled LLM decisions*: investigating whether option probabilities of "System One" decision models can ground risk-controlled decisions (conformal risk control, Learn then Test) on disaster and satellite data, where the guarantees break down for unseen events and regions, and how to make them shift-aware.
+  * *Environmental embeddings and group mobility*: examining how geospatial foundation-model embeddings (AlphaEarth) encode the drivers of origin–destination flows across age and gender groups, separating within-group gains from cross-group transfer.
 
 * **Spatial Reasoning and Memory in LLMs**, 2025 – present
-  * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
-  * *Lost in Aggregation*: a multi-scale diagnostic benchmark that localizes **where** LLMs get lost in spatial navigation, separating Fine (local passability), Meso (junction topology) and Macro (global goal direction) reasoning across 1,050 annotated mazes; also compares multimodal location inputs (image, coordinate, text, map) and proposes a hierarchical planning framework to improve performance (arXiv:2606.22219; journal version under review at CaGIS).
-  * *LLM-MapRepair*: a framework for LLM agents to incrementally build and repair navigation graphs, keeping spatial memory coherent through version-controlled edits and impact-based corrections. Published at ACL 2026.
+  * *Lost in Aggregation*: built a multi-scale benchmark (1,050 mazes; 90 OpenStreetMap routes in three cities) showing that LLMs answer isolated junction questions correctly but fail to assemble complete routes (arXiv:2606.22219; under review, CaGIS).
+  * *LLM-MapRepair* (2025 – 2026): developed a framework for LLM agents to build and repair navigation graphs through version-controlled edits (published, ACL 2026).
 
-* **Hiking Behavior Patterns**, 2024 – present
+* **Multi-Agent Systems for Explainable and Ethical GeoAI**, 2026
+  * Designed a multi-agent framework to audit latent ethical risks of GeoAI models in Earth observation (major revision, ISPRS JPRS).
+  * Co-developed GeoXAI-Agent, a multi-agent system that turns model attributions into audited, role-specific explanations (under review, KBS).
+
+* **Hiking Behavior Patterns**, 2024 – 2025
   * Supervisors: Prof. Liqiu Meng, Dr. Peng Luo
-  * Developing a dataset from user-generated GPS, imagery and textual data to model hiking patterns and assess ecological footprints for sustainability research.
+  * Developed a dataset from user-generated GPS, imagery and textual data to model hiking patterns and assess ecological footprints for sustainability research.
 
 * **Map Retrieval Intention Recognition**, 2021 – 2024
   * Supervisors: Prof. Jianya Gong, Prof. Zhipeng Gui
