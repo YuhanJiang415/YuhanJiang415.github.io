@@ -25,6 +25,6 @@ gallery:
 
 Large language models act as planners in tasks with inherent spatial structure, yet stay brittle at sequential spatial reasoning. Rather than asking *whether* they fail at navigation, the poster asks *where* in the spatial-cognition pipeline they get lost — decomposing maze navigation into Fine (local passability), Meso (junction topology) and Macro (goal orientation) levels across 1,050 mazes. First errors concentrate on Meso junction choices (59%) and Fine perception (39%), with global heading almost never at fault (1%).
 
-[Download the poster (PDF)](/files/2026-dtn-tartu-poster-lost-in-aggregation.pdf) · [Project page and code](https://yuhanjiang415.github.io/lost-in-aggregation/) · [Paper](/publication/2026-06-20-lost-in-aggregation)
+[Download the poster (PDF)](/files/2026-dtn-tartu-poster-lost-in-aggregation.pdf) · [Paper](/publication/2026-06-20-lost-in-aggregation)
 
 {% include gallery caption="Tartu, June 2026." %}

@@ -8,7 +8,7 @@ date: 2023-06-01
 authors: 'Z. Gui, X. Hu, X. Liu, Z. Ling, <b>Y. Jiang</b>, H. Wu'
 thumbnail: 'publications/map-retrieval-jgis.jpg'
 venue: 'Journal of Geo-information Science'
-paperurl: 'https://doi.org/10.12082/dqxxkx.2023.230019'
+paperurl: 'https://www.dqxxkx.cn/CN/10.12082/dqxxkx.2023.230019'
 citation: 'Gui, Z., Hu, X., Liu, X., Ling, Z., <b>Jiang, Y.</b>, &amp; Wu, H. (2023). &quot;Map Retrieval Intention Formalization and Recognition by Considering Geographic Semantics.&quot; <i>Journal of Geo-information Science</i>, 25(6), 1186&ndash;1201.'
 ---
 

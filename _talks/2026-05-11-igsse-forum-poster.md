@@ -21,6 +21,6 @@ gallery:
 
 The poster asks which spatial representations best support LLM navigation, where LLMs fail across spatial scales, and what levels of spatial decision-making should be delegated to an LLM in a hybrid navigation agent.
 
-[Download the poster (PDF)](/files/2026-igsse-forum-poster-where-do-llms-get-lost.pdf) · [Project page and code](https://yuhanjiang415.github.io/lost-in-aggregation/) · [Paper](/publication/2026-06-20-lost-in-aggregation)
+[Download the poster (PDF)](/files/2026-igsse-forum-poster-where-do-llms-get-lost.pdf) · [Paper](/publication/2026-06-20-lost-in-aggregation)
 
 {% include gallery caption="IGSSE Forum, May 2026." %}
